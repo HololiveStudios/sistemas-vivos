@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Carlos Augusto — Eu construo sistemas vivos</title>
+<meta name="description" content="Sites e sistemas para pequenos negócios, por quem sustentou produção real por 3 anos e 6 meses.">
+<meta property="og:title" content="Carlos Augusto — Eu construo sistemas vivos"><meta property="og:description" content="Site e sistema para vender direto, sem comissão, por quem sustentou produção real."><meta property="og:type" content="website"><meta name="theme-color" content="#07090c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27 fill=%27%2359e3ff%27%3E◈%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,200;0,400;0,600;0,900;1,200&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090c;--panel:#0b0f14;--ink:#e9f4f2;--mut:#9db4b8;--cy:#59e3ff;--bl:#2f7bff;--am:#ffb454;--line:#ffffff1c;--ease:cubic-bezier(.22,1,.36,1)}
+*{margin:0;box-sizing:border-box}html{background:var(--bg);color:var(--ink);font-family:Archivo,sans-serif;overflow-x:hidden}
+::selection{background:var(--cy);color:#001318}a{color:inherit;text-decoration:none}
+#core{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 40%,rgba(7,9,12,.72) 100%)}
+main{position:relative;z-index:2}
+.mono{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.idx{color:var(--cy)}section{min-height:100svh;padding:14vh 6vw;display:flex;flex-direction:column;justify-content:center;position:relative}
+h1,h2{font-weight:900;text-transform:uppercase;letter-spacing:-.04em;line-height:.88}
+h1{font-size:clamp(56px,14.5vw,205px)}h2{font-size:clamp(42px,8.5vw,118px)}
+h1 em,h2 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;text-transform:none;color:var(--cy);letter-spacing:-.03em}
+.thin{display:block;font-weight:200}
+.lead{margin-top:5vh;max-width:480px;font-size:18px;font-weight:300;line-height:1.65;color:var(--ink)}
+.lead b{font-weight:600}.small{margin-top:22px;max-width:460px;font-weight:200;line-height:1.65;color:var(--mut)}
+nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:20px 6vw;mix-blend-mode:difference}
+.cta{display:inline-flex;align-items:center;gap:14px;background:var(--am);color:#1a1000;font-weight:600;font-size:17px;
+ min-height:60px;padding:0 34px;border-radius:99px;box-shadow:0 0 0 0 rgba(255,180,84,.55);transition:transform .35s var(--ease)}
+.cta:hover{transform:translateY(-3px) scale(1.02)}@keyframes ring{70%{box-shadow:0 0 0 22px rgba(255,180,84,0)}100%{box-shadow:0 0 0 0 rgba(255,180,84,0)}}
+.ghost{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;border:1px solid var(--line);border-radius:99px;font-weight:200}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:6vh}
+.status{display:flex;gap:10px;align-items:center;color:var(--mut)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 14px var(--cy);animation:p 2.2s infinite}@keyframes p{50%{opacity:.2}}
+/* dor */
+.losses{display:grid;gap:0;margin-top:7vh;max-width:900px}
+.loss{display:grid;grid-template-columns:64px 1fr auto;gap:20px;align-items:baseline;padding:28px 0;border-top:1px solid var(--line)}
+.loss:last-child{border-bottom:1px solid var(--line)}
+.loss h3{font-size:clamp(24px,4vw,44px);font-weight:600;letter-spacing:-.02em}
+.loss p{color:var(--mut);font-weight:200;margin-top:6px;line-height:1.55;max-width:520px}
+.loss .n{color:#ff6b5e;font-family:"JetBrains Mono",monospace}
+/* projetos */
+.proj{border-top:1px solid var(--line);padding:5vh 0;display:grid;grid-template-columns:70px 1fr;gap:24px;max-width:1100px}
+.proj:last-of-type{border-bottom:1px solid var(--line)}
+.proj h3{font-size:clamp(34px,6vw,76px);font-weight:900;text-transform:uppercase;letter-spacing:-.035em;line-height:.92}
+.proj h3 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;text-transform:none;color:var(--cy)}
+.proj p{margin-top:14px;font-weight:200;line-height:1.6;color:var(--mut);max-width:560px}
+.proj .tags{margin-top:16px;color:var(--cy)}
+/* pico interativo */
+.events{display:flex;gap:12px;flex-wrap:wrap;margin-top:6vh}
+.events button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:99px;min-height:52px;padding:0 24px;font:inherit;font-weight:200;cursor:pointer;transition:.3s}
+.events button:hover,.events button:active{border-color:var(--cy);color:var(--cy);transform:translateY(-2px)}
+#logline{margin-top:28px;color:var(--cy);min-height:20px}
+/* processo */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:7vh}
+.step{background:rgba(11,15,20,.88);padding:34px 28px;min-height:230px}
+.step h3{font-size:26px;font-weight:600;margin:18px 0 12px;letter-spacing:-.02em}
+.step p{font-weight:200;line-height:1.6;color:var(--mut)}
+/* oferta */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:7vh;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:26px;padding:38px 32px;background:rgba(11,15,20,.82);display:flex;flex-direction:column}
+.plan.rec{border-color:var(--cy);transform:translateY(-14px);background:rgba(24,17,7,.9)}
+.plan h3{font-size:30px;font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
+.plan .price{font-size:clamp(34px,4vw,52px);font-weight:200;margin:24px 0 6px}
+.plan ul{list-style:none;margin:24px 0 34px;display:grid;gap:13px;font-weight:200;color:var(--mut);line-height:1.5}
+.plan li::before{content:"— ";color:var(--cy)}.plan .cta,.plan .ghost{justify-content:center;margin-top:auto}
+.badge{align-self:flex-start;background:var(--am);color:#1a1000;border-radius:99px;padding:7px 14px;font-weight:600;margin-bottom:20px}
+/* objeções */
+details{border-top:1px solid var(--line);padding:26px 0;max-width:900px}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-size:clamp(21px,3vw,32px);font-weight:600;letter-spacing:-.02em;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:" +";color:var(--cy)}
+details[open ] summary::after{content:" —"}
+details p{margin-top:16px;font-weight:200;line-height:1.65;color:var(--mut);max-width:640px}
+/* log produção */
+.lines{font-family:"JetBrains Mono",monospace;font-size:14px;line-height:2.1;font-weight:300;margin-top:6vh}
+.lines b{color:var(--cy);font-weight:500}.lines span{opacity:.5}.lines .am{color:var(--am)}
+footer{padding:16vh 6vw 8vh;position:relative;z-index:2}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;margin-top:9vh;color:var(--mut)}
+.foot a:hover{color:var(--cy)}
+.bar{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;display:none}
+.bar .cta{width:100%;justify-content:center}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+@media(max-width:760px){section{padding:12vh 6vw}.loss{grid-template-columns:44px 1fr}.loss .mono{display:none}
+ .plan.rec{transform:none;order:-1}.bar{display:block}body{padding-bottom:86px}.lead{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="core" aria-hidden="true"></canvas><div class="veil"></div>
+<nav class="mono"><span>◈ Carlos Augusto</span><span><a href="#comecar">Investimento</a> · <a href="#tecnico">Para empresas e recrutadores ↗</a></span></nav>
+<main>
+<!-- 01 HERO · atenção -->
+<section data-state="awake"><p class="mono idx">[00] sistemas em produção</p>
+<h1 style="margin-top:4vh"><span class="thin">Eu construo</span>sistemas <em>vivos</em></h1>
+<p class="lead"><b>Seu negócio recebendo pedido direto, sem deixar taxa no caminho.</b> Site e sistema feitos por quem sustentou a operação de um supermercado por 3 anos e 6 meses. Paço do Lumiar/MA, atendendo a região e remotamente.</p>
+<div class="row"><a class="cta" href="https://wa.me/5598987116088?text=Ol%C3%A1%21%20Vi%20seu%20site%20e%20quero%20conversar%20sobre%20um%20site/sistema%20para%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Pedir diagnóstico gratuito →</a>
+<span class="status mono"><span class="dot"></span> diagnóstico gratuito · sem compromisso</span></div></section>
+
+<!-- 02 DOR · aversão à perda -->
+<section data-state="sick"><p class="mono idx">[01] o vazamento</p>
+<h2 style="margin-top:4vh">Sua operação está <em>sangrando</em> em silêncio</h2>
+<div class="losses">
+<div class="loss"><span class="n">01</span><div><h3>A taxa</h3><p>Cada pedido pelo aplicativo de terceiros paga comissão sobre o seu próprio cliente.</p></div><span class="mono">perda mensal</span></div>
+<div class="loss"><span class="n">02</span><div><h3>A invisibilidade</h3><p>Quem procura no Google encontra o concorrente. Você só existe dentro da plataforma dos outros.</p></div><span class="mono">cliente perdido</span></div>
+<div class="loss"><span class="n">03</span><div><h3>O refém</h3><p>Sem canal próprio, sua margem, seu preço e seu cliente pertencem a outra empresa.</p></div><span class="mono">risco diário</span></div>
+</div></section>
+
+<!-- 03 ORIGEM · autoridade -->
+<section data-state="reorganize"><p class="mono idx">[02] origem</p>
+<h2 style="margin-top:4vh">Eu já estive <em>do lado de dentro</em></h2>
+<p class="lead">Na São Jorge Super, eu sustentava ERP/PDV TOTVS com Oracle e SQLite, integrava sistemas via API, automatizava a rotina e construía as ferramentas internas que a operação usava todos os dias.</p>
+<p class="small">Não é portfólio de curso. É produção real: log, diagnóstico de causa raiz, deploy e correção com a loja aberta.</p>
+<div class="lines">
+<div><span>[2022-12]</span> <b>início</b> suporte, integração e ferramentas internas</div>
+<div><span>[produção]</span> ERP/PDV TOTVS · Oracle · SQLite</div>
+<div><span>[automação]</span> Bash e PowerShell cortando rotina manual</div>
+<div><span>[2026-06]</span> <b>3 anos e 6 meses</b> sem palco, com resultado</div></div></section>
+
+<!-- 04 PROJETOS · prova -->
+<section data-state="index"><p class="mono idx">[03] prova</p>
+<h2 style="margin:4vh 0 7vh">Projetos que <em>demonstram</em> o que construo</h2>
+<article class="proj"><span class="mono idx">01</span><div><h3>PDV <em>nativo</em></h3><p>Ponto de venda em C++/Qt com camada de banco de dados. A ponte entre o código e o caixa da loja.</p><p class="tags mono">C++ · Qt · SQL</p></div></article>
+<article class="proj"><span class="mono idx">02</span><div><h3>Chamados <em>organizados</em></h3><p>Sistema de tickets em tempo real. O caos da fila de suporte virando processo.</p><p class="tags mono">React · TypeScript · Firestore</p></div></article>
+<article class="proj"><span class="mono idx">03</span><div><h3>Delivery <em>sem taxa</em></h3><p>Pedido direto na borda da rede, sem intermediário comendo a margem.</p><p class="tags mono">Web · Cloudflare Workers · API</p></div></article>
+<article class="proj"><span class="mono idx">04</span><div><h3>PTZ Tracker <em>que enxerga</em></h3><p>Rastreamento de pessoas com YOLOv8 e câmera PTZ. Software que percebe e reage.</p><p class="tags mono">C++ · CMake · ONNX</p></div></article></section>
+
+<!-- 05 PICO · interação -->
+<section data-state="peak"><p class="mono idx">[04] o pico</p>
+<h2 style="margin-top:4vh">Isto não é uma imagem.<br>É um <em>sistema.</em></h2>
+<p class="lead">O núcleo atrás desta página reage a você desde que ela abriu. Injete um evento e veja a operação responder:</p>
+<div class="events">
+<button data-ev="pedido">Novo pedido</button><button data-ev="pico">Pico de acesso</button>
+<button data-ev="falha">Falha detectada</button><button data-ev="deploy">Deploy</button></div>
+<p id="logline" class="mono" aria-live="polite">aguardando evento…</p>
+<p class="small">É assim que eu construo: o sistema percebe, se reorganiza e continua rodando.</p></section>
+
+<!-- 06 PROCESSO · confiança -->
+<section data-state="calm"><p class="mono idx">[05] processo</p>
+<h2 style="margin-top:4vh">Sem surpresa,<br><em>sem refém</em></h2>
+<div class="steps">
+<div class="step"><span class="mono idx">passo 01</span><h3>Diagnóstico gratuito</h3><p>Olho sua operação e digo, sem compromisso, onde está vazando e o que vale construir.</p></div>
+<div class="step"><span class="mono idx">passo 02</span><h3>Primeira versão visível</h3><p>Você vê funcionando antes do pagamento final. Nada de pagar por promessa.</p></div>
+<div class="step"><span class="mono idx">passo 03</span><h3>Domínio no seu nome</h3><p>Site, domínio e acessos são seus. Se um dia quiser sair, sai com tudo.</p></div>
+<div class="step"><span class="mono idx">passo 04</span><h3>Cuidado contínuo</h3><p>Manutenção mensal sem fidelidade: atualização, backup, suporte e evolução.</p></div>
+</div></section>
+
+<!-- 07 OFERTA · decisão -->
+<section data-state="decide" id="comecar"><p class="mono idx">[06] investimento</p>
+<h2 style="margin-top:4vh">Três jeitos de <em>começar</em></h2>
+<div class="plans">
+<article class="plan"><h3>Vitrine Direta</h3><p class="price">R$ 490–790</p><p class="mono" style="color:var(--mut)">presença própria</p>
+<ul><li>Site rápido, feito para o celular</li><li>Botão direto para o seu WhatsApp</li><li>Configuração para ser encontrado no Google</li><li>Domínio no seu nome</li></ul>
+<a class="ghost" href="https://wa.me/5598987116088?text=Ol%C3%A1%21%20Quero%20a%20Vitrine%20Direta%20para%20meu%20neg%C3%B3cio.%20Pode%20me%20passar%20os%20detalhes%3F" target="_blank" rel="noopener">Conversar sobre a Vitrine</a></article>
+<article class="plan rec"><span class="badge mono">recomendado</span><h3>Pedido Direto</h3><p class="price">R$ 990–1.490</p><p class="mono" style="color:var(--mut)">vender sem comissão</p>
+<ul><li>Cardápio/catálogo com pedido direto</li><li>Sem comissão minha por pedido</li><li>Cliente é seu, dado é seu</li><li>Tudo da Vitrine Direta</li></ul>
+<a class="cta" href="https://wa.me/5598987116088?text=Ol%C3%A1%21%20Quero%20o%20Pedido%20Direto%2C%20vender%20sem%20pagar%20comiss%C3%A3o.%20Pode%20me%20passar%20os%20detalhes%3F" target="_blank" rel="noopener">Conversar sobre Pedido Direto →</a></article>
+<article class="plan"><h3>Sistema Sob Medida</h3><p class="price">desde R$ 1.990</p><p class="mono" style="color:var(--mut)">operação inteira</p>
+<ul><li>Agendamento, chamados, controle</li><li>Integração com o que você já usa</li><li>Automação da rotina manual</li><li>Escopo fechado, sem surpresa</li></ul>
+<a class="ghost" href="https://wa.me/5598987116088?text=Ol%C3%A1%21%20Quero%20desenhar%20um%20sistema%20sob%20medida%20para%20minha%20opera%C3%A7%C3%A3o." target="_blank" rel="noopener">Conversar sobre meu sistema</a></article>
+</div>
+<p class="lead" style="max-width:720px">Faça a conta: quem vende <b>R$ 10 mil/mês</b> pagando 15% de comissão entrega <b>R$ 1.500 todo mês</b> para a plataforma. Se parte desses pedidos migrar para o canal direto, a comissão evitada pode pagar o investimento — e o canal, o domínio e os acessos ficam no seu nome.</p>
+<p class="small"><b>Condição de lançamento:</b> primeiros projetos com preço de portfólio, em troca de depoimento e autorização para mostrar o resultado como case. Pagamento facilitado: entrada + restante só com a primeira versão no ar.</p>
+<p class="small">Cuidado mensal opcional: <b style="color:var(--ink)">R$ 79–149/mês</b>, sem fidelidade. Valores fechados em proposta antes de qualquer compromisso.</p></section>
+
+<!-- 08 OBJEÇÕES -->
+<section data-state="calm"><p class="mono idx">[07] perguntas reais</p>
+<h2 style="margin:4vh 0 6vh">Antes de <em>perguntar</em></h2>
+<details open><summary>Já vendo pelo aplicativo. Para que site?</summary><p>O aplicativo é aluguel: comissão em cada pedido e o cliente é dele. O canal próprio não substitui de um dia para o outro — ele para o vazamento e devolve margem e cliente para você.</p></details>
+<details><summary>E se eu não gostar do resultado?</summary><p>Você vê a primeira versão funcionando antes do pagamento final, com revisões combinadas em proposta. Sem surpresa no fim.</p></details>
+<details><summary>Fico preso a você depois?</summary><p>Não. Domínio, site e acessos ficam no seu nome. A manutenção mensal é opcional e sem fidelidade.</p></details>
+<details><summary>Você é agência?</summary><p>Não. Você fala direto com quem constrói — o mesmo que sustentou sistema de supermercado por 3 anos e 6 meses.</p></details></section>
+
+<!-- 09 PORTA TÉCNICA -->
+<section data-state="index" id="tecnico"><p class="mono idx">[08] porta técnica</p>
+<h2 style="margin-top:4vh">Para quem <em>contrata dev</em></h2>
+<p class="lead">Full-Stack / Back-End pleno: TypeScript, Node, React, Next.js, APIs REST, Oracle, SQLite, Cloudflare Workers, D1, KV, Firebase, C++ e Linux.</p>
+<p class="small">Mais de 100 repositórios, do web ao nativo. Cursando Análise e Desenvolvimento de Sistemas na UniCesumar — e já com 3 anos e 6 meses de produção real.</p>
+<div class="row"><a class="ghost" href="https://github.com/HololiveStudios">github.com/HololiveStudios ↗</a>
+<a class="ghost" href="https://www.linkedin.com/in/caugustofc">LinkedIn ↗</a></div></section>
+</main>
+
+<footer data-state="sync"><p class="mono idx">[09] fechamento</p>
+<h2 style="margin-top:4vh">Vamos ligar<br>o <em>sistema?</em></h2>
+<p class="lead">Uma conversa de 15 minutos. Eu digo onde sua operação vaza e o que vale construir — mesmo que você não feche comigo.</p>
+<div class="row"><a class="cta" href="https://wa.me/5598987116088?text=Ol%C3%A1%21%20Vi%20seu%20site%20e%20quero%20uma%20conversa%20de%2015%20minutos%20sobre%20minha%20opera%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir diagnóstico gratuito →</a></div>
+<div class="foot mono"><span>◈ Carlos Augusto</span><span>Paço do Lumiar — MA · remoto</span><span>© 2026</span></div></footer>
+<div class="bar"><a class="cta" href="https://wa.me/5598987116088?text=Ol%C3%A1%21%20Vi%20seu%20site%20e%20quero%20conversar%20sobre%20um%20site/sistema%20para%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Pedir diagnóstico gratuito →</a></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasGsap=typeof gsap!=='undefined';
+if(hasGsap&&typeof ScrollTrigger!=='undefined')gsap.registerPlugin(ScrollTrigger);
+if(!reduced&&hasGsap&&typeof Lenis!=='undefined'){const lenis=new Lenis({lerp:.085});lenis.on('scroll',ScrollTrigger.update);
+ gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
+
+/* NÚCLEO — estados psicológicos por capítulo */
+const cv=document.getElementById('core'),ctx=cv.getContext('2d');
+let W,H,nodes=[],mouse={x:-9e3,y:-9e3},t=0,state='awake',burst=0,sickMix=0;
+const DPR=Math.min(devicePixelRatio||1,innerWidth<760?1.25:2);
+function build(){W=cv.width=innerWidth*DPR;H=cv.height=innerHeight*DPR;nodes=[];
+ const cx=W*(innerWidth<760?.5:.64),cy=H*.4,R=Math.min(W,H)*.36;
+ for(let c=0;c<6;c++){const a=c/6*Math.PI*2+.6,hx=cx+Math.cos(a)*R*(.42+Math.random()*.42),hy=cy+Math.sin(a)*R*(.42+Math.random()*.42);
+  nodes.push({x:hx,y:hy,hub:1,r:3.1*DPR,ph:Math.random()*9});
+  const n=(innerWidth<760?13:24)+Math.random()*14|0;
+  for(let i=0;i<n;i++){const d=Math.pow(Math.random(),1.6)*R*.55,th=Math.random()*Math.PI*2;
+   nodes.push({x:hx+Math.cos(th)*d,y:hy+Math.sin(th)*d*.82,r:(Math.random()*1.5+.6)*DPR,ph:Math.random()*9});}}
+ nodes.cx=cx;nodes.cy=cy;nodes.R=R;}
+build();let rz;let lastW=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)<2)return;lastW=innerWidth;clearTimeout(rz);rz=setTimeout(build,180)});
+addEventListener('pointermove',e=>{mouse.x=e.clientX*DPR;mouse.y=e.clientY*DPR},{passive:true});
+addEventListener('pointerup',()=>{mouse.x=-9e3;mouse.y=-9e3});
+const speed={awake:1,sick:.35,reorganize:1.5,index:.8,peak:1.7,calm:.55,decide:.8,sync:1};
+(function draw(){const sp=(speed[state]||1)+burst;t+=.008*sp;burst*=.965;
+ sickMix+= ((state==='sick'?1:0)-sickMix)*.03;
+ ctx.clearRect(0,0,W,H);const{cx,cy,R}=nodes;
+ const col=(a,amber)=>amber?`rgba(255,180,84,${a})`:`rgba(89,227,255,${a})`;
+ for(let k=0;k<3;k++){ctx.beginPath();ctx.strokeStyle=col(.3-k*.08,sickMix>.5);ctx.lineWidth=1.1*DPR;
+  const rr=R*(1.14+k*.17),tilt=.42+k*.14,off=t*(.22+k*.1)*(k%2?-1:1);
+  for(let s=0;s<5;s++){const a0=off+s/5*Math.PI*2,a1=a0+.7;
+   ctx.moveTo(cx+Math.cos(a0)*rr,cy+Math.sin(a0)*rr*tilt);
+   for(let a=a0;a<=a1;a+=.06)ctx.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*tilt);}ctx.stroke();}
+ for(const a of nodes){const dx=mouse.x-a.x,dy=mouse.y-a.y,md=Math.hypot(dx,dy);
+  const pull=md<220*DPR?(1-md/(220*DPR))*30*DPR:0,jit=sickMix*Math.sin(t*22+a.ph)*3*DPR;
+  a.px=a.x+Math.sin(t*1.4+a.ph)*4*DPR+(md?dx/md*pull:0)+jit;
+  a.py=a.y+Math.cos(t*1.1+a.ph)*4*DPR+(md?dy/md*pull:0);}
+ for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j];
+  const d=Math.hypot(a.px-b.px,a.py-b.py),lim=a.hub&&b.hub?R*1.6:R*.42;
+  if(d<lim){const pulse=.5+.5*Math.sin(t*3+a.ph+b.ph);
+   ctx.strokeStyle=a.hub&&b.hub?col(.14+.3*pulse,sickMix>.5):`rgba(70,150,255,${(1-d/lim)*.26*(1-sickMix*.6)})`;
+   ctx.lineWidth=(a.hub&&b.hub?1.6:.7)*DPR;ctx.beginPath();ctx.moveTo(a.px,a.py);
+   ctx.quadraticCurveTo((a.px+b.px)/2,(a.py+b.py)/2-R*.05,b.px,b.py);ctx.stroke();}}
+ for(const a of nodes){const g=.55+.45*Math.sin(t*2.4+a.ph);
+  ctx.fillStyle=sickMix>.5?`rgba(255,205,140,${.4+.5*g})`:`rgba(150,225,255,${.4+.55*g})`;
+  ctx.beginPath();ctx.arc(a.px,a.py,a.r*(a.hub?1+.3*g+burst*.4:1),0,7);ctx.fill();
+  if(a.hub){ctx.strokeStyle=col(.25*g,sickMix>.5);ctx.beginPath();ctx.arc(a.px,a.py,a.r*4.2*g,0,7);ctx.stroke();}}
+ if(!reduced)requestAnimationFrame(draw);})();
+
+/* capítulo ativo define o estado do núcleo */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)state=e.target.dataset.state}),
+ {threshold:0,rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('[data-state]').forEach(s=>io.observe(s));
+
+/* pico interativo */
+const msgs={pedido:'[evento] pedido recebido → cozinha notificada → cliente acompanhando',
+ pico:'[evento] pico de acesso → borda absorve → ninguém espera',
+ falha:'[evento] falha detectada → isolamento → operação continua',
+ deploy:'[evento] atualização publicada → sistema reorganizado → operação segue'};
+document.querySelectorAll('.events button').forEach(b=>b.onclick=()=>{
+ burst=2.4;const el=document.getElementById('logline');el.textContent=msgs[b.dataset.ev];
+ if(hasGsap&&!reduced)window.gsap&&gsap.fromTo(el,{opacity:0,y:8},{opacity:1,y:0,duration:.5,ease:'power3.out'});});
+
+/* barra mobile: some onde já existe CTA */
+const bar=document.querySelector('.bar'),seen=new Set();
+const bio=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));
+ bar.style.display=seen.size?'none':''},{threshold:.25});
+document.querySelectorAll('section[data-state=awake],#comecar,footer').forEach(s=>bio.observe(s));
+/* reveals */
+if(!reduced&&hasGsap&&typeof ScrollTrigger!=='undefined'){gsap.from('h1',{y:110,opacity:0,duration:1.3,ease:'power4.out',delay:.1});
+ gsap.utils.toArray('section h2,.proj,.plan,.step,details,.loss').forEach(el=>
+  gsap.from(el,{y:56,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}}));}
+</script></body></html>
